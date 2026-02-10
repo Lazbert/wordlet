@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # 1. The Database Service
+  db:
+    image: mysql:8.0
+    container_name: wordlet_db_container
+    restart: always
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    ports:
+      - "3307:3306" # Expose port to access via TablePlus/DBeaver
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # 2. The Backend Service (PHP)
+  backend:
+    build: ./backend
+    container_name: wordlet_php_container
+    ports:
+      - "8000:80" # We map internal port 80 to your localhost:8000
+    volumes:
+      - ./backend/src:/var/www/html # Syncs your code live
+    depends_on:
+      - db
+    env_file:
+      - .env
+
+volumes:
+  db_data:
