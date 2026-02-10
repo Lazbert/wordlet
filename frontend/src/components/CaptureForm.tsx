@@ -34,8 +34,7 @@ export const CaptureForm: React.FC<CaptureFormProps> = ({
 
     // Get timestamp from video player
     const currentTime = onCapture();
-    const timestampedUrl = `${videoUrl}${videoUrl.includes('?') ? '&' : '?'}t=${Math.floor(currentTime)}`;
-
+    const timestampedUrl = `${videoUrl}${videoUrl.includes('?') ? '&' : '?'}t=${currentTime}s`;
     const payload = {
       term,
       definition,
