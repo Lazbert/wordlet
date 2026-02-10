@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+
+:root {
+  /* Earth Tones + Blue Accent Design System */
+  --canvas: #FDFBF7;
+  --surface: #FFFFFF;
+  --border: #E5E0D8;
+  --text-primary: #2C2420;
+  --text-secondary: #6B6361;
+  --accent-blue: #3B82F6;
+  --accent-earth: #D97706;
+  --success: #10B981;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-earth: var(--accent-earth);
+  --color-success: var(--success);
+}
+
+body {
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Custom Animations */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
